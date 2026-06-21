@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking System | Providers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container navbar"><a href="index.html" class="logo">ABS<span>.</span></a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <nav class="nav-links" id="navLinks"><a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a class="active" href="services.html">Providers</a>
+        <a href="booking.html">Booking</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" id="navDashboardLink" hidden>Dashboard</a>
+        <a href="login.html" id="navAuthLink">Login</a>
+      </nav>
+    </div>
+  </header>
+  <section class="page-banner">
+    <div class="container">
+      <h1>Service Providers</h1>
+      <p>Search and filter providers by category, specialization, location, availability, and rating.</p>
+    </div>
+  </section>
+  <main class="section">
+    <div class="container">
+    <div class="filter-box">
+      <input type="text" id="searchProvider" placeholder="Search name or specialization">
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option>Doctor</option>
+        <option>Beautician</option>
+        <option>Tutor</option>
+        <option>Salon</option>
+        <option>Consultant</option>
+      </select>
+      <select id="locationFilter">
+        <option value="">All Locations</option>
+        <option>Lahore</option>
+        <option>Karachi</option>
+        <option>Islamabad</option>
+        <option>Multan</option>
+      </select>
+      <select id="availabilityFilter">
+        <option value="">Any Availability</option>
+        <option>Available Today</option>
+        <option>Tomorrow</option>
+        <option>This Week</option>
+      </select>
+      <select id="ratingFilter">
+        <option value="0">Any Rating</option>
+        <option value="4.5">4.5+</option>
+        <option value="4.7">4.7+</option>
+        <option value="4.8">4.8+</option>
+      </select>
+    </div>
+    <div class="grid" id="providerList"></div>
+  </div></main>
+  <footer class="footer">
+    <p class="footer-bottom">© 2026 Appointment Booking System.</p>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

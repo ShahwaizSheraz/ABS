@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking System | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">ABS<span>.</span></a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a class="active" href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Providers</a>
+        <a href="booking.html">Booking</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" id="navDashboardLink" hidden>Dashboard</a>
+        <a href="login.html" id="navAuthLink">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div class="hero-text">
+        <h1>Book Trusted Appointments <span>Anytime</span></h1>
+        <p>Find doctors, tutors, beauticians, salons, and consultants. Book, reschedule, cancel, pay, and receive reminders from one simple platform.</p>
+        <div class="hero-actions">
+          <a href="booking.html" class="btn">Book Appointment</a>
+          <a href="services.html" class="btn secondary">Search Provider</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80" alt="Appointment booking banner">
+        <h2>Smart Booking Platform</h2>
+        <p>Confirmations, reminders, provider ratings, and online payment support.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Platform Features</h2>
+          <p>Everything needed for a modern appointment booking experience.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon-box">📅</div>
+            <h3>Easy Scheduling</h3>
+            <p>Book appointments with available providers in a few clicks.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">🔎</div>
+            <h3>Smart Search</h3>
+            <p>Filter providers by category, location, specialization, ratings, and time.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">💳</div>
+            <h3>Online Payments</h3>
+            <p>Dummy payment records, invoices, and refund status management.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">🔔</div>
+            <h3>Reminders</h3>
+            <p>Confirmation alerts and reminder popups for appointment updates.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">⭐</div>
+            <h3>Ratings & Reviews</h3>
+            <p>Users can submit feedback for service quality improvement.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">📊</div>
+            <h3>Dashboards</h3>
+            <p>User, provider, and admin dashboards for management and monitoring.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Popular Categories</h2>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h3>Doctors</h3>
+            <p>General physicians, dermatologists, dentists, and specialists.</p>
+          </div>
+          <div class="card">
+            <h3>Beauticians</h3>
+            <p>Makeup, facial, skincare, and salon appointment services.</p>
+          </div>
+          <div class="card">
+            <h3>Tutors</h3>
+            <p>Book academic tutors for online or physical sessions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>ABS.</h3>
+        <p>Professional appointment booking platform.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Providers</a></li>
+          <li><a href="booking.html">Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Modules</h4>
+        <ul>
+          <li>User Management</li>
+          <li>Payments</li>
+          <li>Notifications</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>support@abs.com</p>
+        <p>+92 300 1234567</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 Appointment Booking System. All rights reserved.</p>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

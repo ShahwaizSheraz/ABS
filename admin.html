@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking System | Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container navbar">
+    <a href="index.html" class="logo">ABS<span>.</span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Providers</a>
+      <a href="booking.html">Booking</a>
+      <a href="contact.html">Contact</a>
+      <a class="active" href="admin.html" id="navDashboardLink" hidden>Admin</a>
+      <a href="login.html" id="navAuthLink">Login</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-banner">
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+    <p>User management, reporting, analytics, and system monitoring.</p>
+  </div>
+</section>
+
+<main class="section">
+  <div class="container">
+
+    <div class="account-bar">
+      <div>Welcome, <strong id="welcomeName">Admin</strong><span class="role-badge">Admin</span></div>
+      <button class="btn danger" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>540</h3>
+        <p>Total Users</p>
+      </div>
+      <div class="stat-card">
+        <h3>86</h3>
+        <p>Providers</p>
+      </div>
+      <div class="stat-card">
+        <h3>1,240</h3>
+        <p>Appointments</p>
+      </div>
+      <div class="stat-card">
+        <h3>Rs 950K</h3>
+        <p>Payments</p>
+      </div>
+    </div>
+    <br><br>
+
+    <div class="grid">
+      <div class="card">
+        <h3>User Management</h3>
+        <p>Add, view, update, or monitor user accounts.</p>
+      </div>
+      <div class="card">
+        <h3>Provider Management</h3>
+        <p>Verify provider profiles, services, and availability.</p>
+      </div>
+      <div class="card">
+        <h3>System Monitoring</h3>
+        <p>Track bookings, payments, refunds, and notifications.</p>
+      </div>
+    </div>
+
+    <br><br>
+
+    <h2>Registered Accounts</h2><br>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Verification</th>
+          </tr>
+        </thead>
+        <tbody id="adminUserRows"></tbody>
+      </table>
+    </div>
+
+    <br><br>
+
+    <h2>Reports</h2><br>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Report</th>
+            <th>Records</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr>
+            <td>Appointment Report</td>
+            <td>1240</td>
+            <td><span class="badge">Active</span></td>
+            <td><button class="btn">View</button></td>
+          </tr>
+          <tr>
+            <td>Payment Report</td>
+            <td>840</td>
+            <td><span class="badge pending">Review</span></td>
+            <td><button class="btn">View</button></td>
+          </tr>
+          <tr>
+            <td>User Report</td>
+            <td>540</td>
+            <td><span class="badge">Active</span></td>
+            <td><button class="btn">View</button></td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+</div></main>
+<footer class="footer"><p class="footer-bottom">© 2026 Appointment Booking System.</p></footer><div class="toast" id="toast"></div>
+<script src="script.js"></script>
+<script>
+  const session = requireRole('admin');
+  if (session) {
+    document.querySelector('#welcomeName').textContent = session.name;
+  }
+</script>
+</body></html>

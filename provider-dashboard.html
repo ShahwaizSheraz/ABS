@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking System | Provider Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="container navbar">
+    <a href="index.html" class="logo">ABS<span>.</span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Providers</a>
+      <a href="booking.html">Booking</a>
+      <a href="contact.html">Contact</a>
+      <a class="active" href="provider-dashboard.html" id="navDashboardLink" hidden>Provider Dashboard</a>
+      <a href="login.html" id="navAuthLink">Login</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-banner">
+  <div class="container">
+    <h1>Service Provider Dashboard</h1>
+    <p>Manage your profile, availability, and incoming booking requests.</p>
+  </div>
+</section>
+
+<main class="section">
+  <div class="container">
+
+    <div class="account-bar">
+      <div>Welcome, <strong id="welcomeName">Provider</strong><span class="role-badge">Service Provider</span></div>
+      <button class="btn danger" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3 id="statTotal">0</h3>
+        <p>Total Requests</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="statPending">0</h3>
+        <p>Pending</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="statConfirmed">0</h3>
+        <p>Confirmed</p>
+      </div>
+      <div class="stat-card">
+        <h3>4.7</h3>
+        <p>Average Rating</p>
+      </div>
+    </div>
+    <br><br>
+
+    <h2>Booking Requests</h2><br>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="providerAppointmentRows"></tbody>
+      </table>
+    </div>
+    <br><br>
+
+    <div class="grid">
+      <div class="card">
+        <h3>My Profile</h3>
+        <p id="providerEmailDisplay">—</p>
+        <p id="providerCategoryDisplay">—</p>
+        <br><span class="badge" id="verifiedBadge">Verified</span>
+      </div>
+      <div class="card">
+        <h3>Availability</h3>
+        <p>Toggle whether you are currently accepting new bookings.</p>
+        <br>
+        <button class="btn secondary" id="availabilityToggle">Mark as Unavailable</button>
+      </div>
+      <div class="card">
+        <h3>Services Offered</h3>
+        <p>Manage the list of services you provide and their pricing.</p>
+        <br>
+        <span class="badge">Checkup - Rs 2500</span><br><br>
+        <span class="badge">Follow-up - Rs 1200</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+<footer class="footer">
+  <p class="footer-bottom">© 2026 Appointment Booking System.</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+<script>
+  const session = requireRole('provider');
+  if (session) {
+    document.querySelector('#welcomeName').textContent = session.name;
+    document.querySelector('#providerEmailDisplay').textContent = session.email;
+    document.querySelector('#providerCategoryDisplay').textContent = session.category ? `Category: ${session.category}` : '';
+    const verifiedBadge = document.querySelector('#verifiedBadge');
+    if (session.verified === false) {
+      verifiedBadge.textContent = 'Pending Verification';
+      verifiedBadge.classList.add('pending');
+    }
+
+    const myBookings = appointments.filter(item => item.provider === session.name);
+    document.querySelector('#statTotal').textContent = myBookings.length;
+    document.querySelector('#statPending').textContent = myBookings.filter(item => item.status === 'Pending').length;
+    document.querySelector('#statConfirmed').textContent = myBookings.filter(item => item.status === 'Confirmed').length;
+  }
+
+  let available = true;
+  const toggleBtn = document.querySelector('#availabilityToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      available = !available;
+      toggleBtn.textContent = available ? 'Mark as Unavailable' : 'Mark as Available';
+      showToast(available ? 'You are now accepting bookings.' : 'You are now marked unavailable.');
+    });
+  }
+</script>
+</body>
+</html>
